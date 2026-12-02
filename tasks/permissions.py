@@ -1,12 +1,25 @@
+
 from rest_framework import permissions
+
 
 class IsTaskAssigneeOrOwner(permissions.BasePermission):
     """
-    Custom permission to allow only the assignee or project owner to edit/delete a task.
+    Project owners and members can read tasks.
+    Project owners and task assignees can update or delete tasks.
     """
+
     def has_object_permission(self, request, view, obj):
-        # Read permission is allowed for anyone
+        user = request.user
+
+        is_owner = user == obj.project.owner
+
+        is_member = obj.project.members.filter(
+            pk=user.pk
+        ).exists()
+
+        is_assignee = obj.is_assigned_to(user)
+
         if request.method in permissions.SAFE_METHODS:
-            return True
-        # Write permissions are only allowed to the assignee or project owner
-        return request.user == obj.assigned_users or request.user == obj.project.owner
+            return is_owner or is_member or is_assignee
+
+        return is_owner or is_assignee

@@ -14,3 +14,8 @@ class Task(models.Model):
 
     def __str__(self):
         return self.title
+
+    def is_assigned_to(self, user):
+        return self.assigned_users.filter(
+            pk=user.pk
+        ).exists()    
