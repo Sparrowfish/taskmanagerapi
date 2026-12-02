@@ -57,14 +57,14 @@ taskmanagerapi/
    cd taskmanagerapi
 2. **Create virtual environment**
     python -m venv venv
-    # Activate:
+    Activate:
     venv\Scripts\activate   # Windows
     source venv/bin/activate # Mac/Linux
 3. **Install dependencies**
     pip install -r requirements.txt
 4. **Set up environment variables**
     cp .env.txt .env
-    # Edit .env with your own values
+    Edit .env with your own values
 5. **Run the server**
     python manage.py runserver
 
