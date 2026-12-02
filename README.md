@@ -8,9 +8,9 @@ This project is designed as a backend service to manage users, projects, and tas
 ## Project Description
 The project includes three main apps:  
 
-- **Users** – Handles user registration, authentication, and profiles.  
-- **Projects** – Allows users to create and manage projects.  
-- **Tasks** – Provides task creation, assignment, and status tracking within projects.  
+- **Users** : Handles user registration, authentication, and profiles.  
+- **Projects** : Allows users to create and manage projects.  
+- **Tasks** : Provides task creation, assignment, and status tracking within projects.  
 
 The API is designed to be consumed by a frontend or any client that supports RESTful communication.
 
@@ -53,7 +53,7 @@ taskmanagerapi/
 
 1. **Clone the repo**
    ```bash
-   git clone https://github.com/your-username/taskmanagerapi.git
+   git clone https://github.com/Sparrowfish/taskmanagerapi.git
    cd taskmanagerapi
 2. **Create virtual environment**
     python -m venv venv
