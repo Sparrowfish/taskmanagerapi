@@ -63,7 +63,7 @@ taskmanagerapi/
 3. **Install dependencies**
     pip install -r requirements.txt
 4. **Set up environment variables**
-    cp .env.example .env
+    cp .env.txt .env
     # Edit .env with your own values
 5. **Run the server**
     python manage.py runserver
